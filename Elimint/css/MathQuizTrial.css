@@ -884,3 +884,54 @@ a {
         width: 100%;
     }
 }
+
+/* VIDEO TUTORIAL RECOMMENDATIONS */
+
+.tutorial-recommendations {
+    margin-top: 35px;
+    text-align: left;
+}
+
+.tutorial-heading {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.tutorial-heading h3 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.tutorial-heading p {
+    color: #666;
+}
+
+.tutorial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+}
+
+.tutorial-card {
+    background: #f8f9ff;
+    border: 1px solid #e0e4f5;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+}
+
+.tutorial-card h4 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.tutorial-card p {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.tutorial-card .button {
+    display: inline-block;
+    text-decoration: none;
+}

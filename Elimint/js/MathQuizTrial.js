@@ -17,13 +17,13 @@ const topics = [
         icon: "➕",
         description: "Practice adding numbers together.",
         questions: [
-            { q: "What is 8 + 5?", options: ["11", "12", "13", "14"], answer: 2, explanation: "8 + 5 = 13." },
-            { q: "What is 12 + 9?", options: ["19", "20", "21", "22"], answer: 2, explanation: "12 + 9 = 21." },
-            { q: "What is 25 + 15?", options: ["35", "40", "45", "50"], answer: 1, explanation: "25 + 15 = 40." },
-            { q: "What is 36 + 14?", options: ["40", "45", "50", "55"], answer: 2, explanation: "36 + 14 = 50." },
-            { q: "What is 47 + 28?", options: ["65", "70", "75", "85"], answer: 2, explanation: "47 + 28 = 75." },
-            { q: "What is 125 + 75?", options: ["175", "190", "200", "225"], answer: 2, explanation: "125 + 75 = 200." },
-            { q: "What is 246 + 132?", options: ["368", "378", "388", "398"], answer: 1, explanation: "246 + 132 = 378." }
+            { q: "What is 3 + 4?", options: ["5", "6", "7", "8"], answer: 2, explanation: "3 + 4 = 7." },
+            { q: "What is 5 + 2?", options: ["6", "7", "8", "9"], answer: 1, explanation: "5 + 2 = 7." },
+            { q: "What is 10 + 5?", options: ["12", "13", "15", "16"], answer: 2, explanation: "10 + 5 = 15." },
+            { q: "What is 8 + 6?", options: ["12", "13", "14", "15"], answer: 2, explanation: "8 + 6 = 14." },
+            { q: "What is 20 + 10?", options: ["20", "25", "30", "35"], answer: 2, explanation: "20 + 10 = 30." },
+            { q: "What is 12 + 3?", options: ["13", "14", "15", "16"], answer: 2, explanation: "12 + 3 = 15." },
+            { q: "What is 25 + 5?", options: ["25", "30", "35", "40"], answer: 1, explanation: "25 + 5 = 30." }
         ]
     },
     {
@@ -32,13 +32,13 @@ const topics = [
         icon: "➖",
         description: "Learn to subtract numbers.",
         questions: [
-            { q: "What is 10 - 4?", options: ["4", "5", "6", "7"], answer: 2, explanation: "10 - 4 = 6." },
-            { q: "What is 18 - 9?", options: ["7", "8", "9", "10"], answer: 2, explanation: "18 - 9 = 9." },
-            { q: "What is 30 - 12?", options: ["16", "17", "18", "19"], answer: 2, explanation: "30 - 12 = 18." },
-            { q: "What is 45 - 20?", options: ["20", "25", "30", "35"], answer: 1, explanation: "45 - 20 = 25." },
-            { q: "What is 72 - 36?", options: ["34", "35", "36", "37"], answer: 2, explanation: "72 - 36 = 36." },
-            { q: "What is 100 - 47?", options: ["43", "53", "57", "63"], answer: 1, explanation: "100 - 47 = 53." },
-            { q: "What is 250 - 125?", options: ["100", "115", "125", "135"], answer: 2, explanation: "250 - 125 = 125." }
+            { q: "What is 8 - 3?", options: ["4", "5", "6", "7"], answer: 1, explanation: "8 - 3 = 5." },
+            { q: "What is 10 - 5?", options: ["3", "4", "5", "6"], answer: 2, explanation: "10 - 5 = 5." },
+            { q: "What is 15 - 5?", options: ["8", "9", "10", "11"], answer: 2, explanation: "15 - 5 = 10." },
+            { q: "What is 12 - 4?", options: ["6", "7", "8", "9"], answer: 2, explanation: "12 - 4 = 8." },
+            { q: "What is 20 - 10?", options: ["5", "10", "15", "20"], answer: 1, explanation: "20 - 10 = 10." },
+            { q: "What is 18 - 8?", options: ["8", "9", "10", "11"], answer: 2, explanation: "18 - 8 = 10." },
+            { q: "What is 30 - 5?", options: ["20", "25", "30", "35"], answer: 1, explanation: "30 - 5 = 25." }
         ]
     },
     {
@@ -47,13 +47,13 @@ const topics = [
         icon: "✖️",
         description: "Practice multiplication facts.",
         questions: [
-            { q: "What is 3 × 4?", options: ["7", "10", "12", "14"], answer: 2, explanation: "3 groups of 4 equal 12." },
-            { q: "What is 5 × 6?", options: ["25", "30", "35", "40"], answer: 1, explanation: "5 × 6 = 30." },
-            { q: "What is 7 × 8?", options: ["48", "54", "56", "64"], answer: 2, explanation: "7 × 8 = 56." },
-            { q: "What is 9 × 9?", options: ["72", "81", "89", "99"], answer: 1, explanation: "9 × 9 = 81." },
-            { q: "What is 12 × 4?", options: ["36", "42", "48", "52"], answer: 2, explanation: "12 × 4 = 48." },
-            { q: "What is 11 × 7?", options: ["67", "77", "87", "97"], answer: 1, explanation: "11 × 7 = 77." },
-            { q: "What is 15 × 3?", options: ["35", "40", "45", "50"], answer: 2, explanation: "15 × 3 = 45." }
+            { q: "What is 2 x 3?", options: ["4", "5", "6", "8"], answer: 2, explanation: "2 groups of 3 make 6." },
+            { q: "What is 2 x 5?", options: ["7", "8", "10", "12"], answer: 2, explanation: "2 groups of 5 make 10." },
+            { q: "What is 3 x 3?", options: ["6", "9", "12", "15"], answer: 1, explanation: "3 groups of 3 make 9." },
+            { q: "What is 4 x 2?", options: ["6", "8", "10", "12"], answer: 1, explanation: "4 groups of 2 make 8." },
+            { q: "What is 5 x 5?", options: ["15", "20", "25", "30"], answer: 2, explanation: "5 groups of 5 make 25." },
+            { q: "What is 10 x 2?", options: ["10", "15", "20", "25"], answer: 2, explanation: "10 groups of 2 make 20." },
+            { q: "What is 3 x 4?", options: ["9", "10", "12", "14"], answer: 2, explanation: "3 groups of 4 make 12." }
         ]
     },
     {
@@ -62,13 +62,13 @@ const topics = [
         icon: "➗",
         description: "Learn how to divide numbers.",
         questions: [
-            { q: "What is 12 ÷ 3?", options: ["3", "4", "5", "6"], answer: 1, explanation: "12 divided by 3 equals 4." },
-            { q: "What is 20 ÷ 5?", options: ["2", "3", "4", "5"], answer: 2, explanation: "20 ÷ 5 = 4." },
-            { q: "What is 36 ÷ 6?", options: ["5", "6", "7", "8"], answer: 1, explanation: "36 ÷ 6 = 6." },
-            { q: "What is 49 ÷ 7?", options: ["6", "7", "8", "9"], answer: 1, explanation: "49 ÷ 7 = 7." },
-            { q: "What is 72 ÷ 8?", options: ["7", "8", "9", "10"], answer: 2, explanation: "72 ÷ 8 = 9." },
-            { q: "What is 100 ÷ 10?", options: ["5", "8", "10", "12"], answer: 2, explanation: "100 ÷ 10 = 10." },
-            { q: "What is 144 ÷ 12?", options: ["10", "11", "12", "14"], answer: 2, explanation: "144 ÷ 12 = 12." }
+            { q: "What is 6 ÷ 2?", options: ["2", "3", "4", "5"], answer: 1, explanation: "6 shared into 2 equal groups gives 3 in each group." },
+            { q: "What is 10 ÷ 2?", options: ["3", "4", "5", "6"], answer: 2, explanation: "10 ÷ 2 = 5." },
+            { q: "What is 12 ÷ 3?", options: ["3", "4", "5", "6"], answer: 1, explanation: "12 ÷ 3 = 4." },
+            { q: "What is 8 ÷ 4?", options: ["1", "2", "3", "4"], answer: 1, explanation: "8 ÷ 4 = 2." },
+            { q: "What is 15 ÷ 5?", options: ["2", "3", "4", "5"], answer: 1, explanation: "15 ÷ 5 = 3." },
+            { q: "What is 20 ÷ 4?", options: ["3", "4", "5", "6"], answer: 2, explanation: "20 ÷ 4 = 5." },
+            { q: "What is 18 ÷ 3?", options: ["4", "5", "6", "7"], answer: 2, explanation: "18 ÷ 3 = 6." }
         ]
     },
     {
@@ -77,13 +77,13 @@ const topics = [
         icon: "🍕",
         description: "Understand parts of a whole.",
         questions: [
-            { q: "Which fraction means one half?", options: ["1/3", "1/2", "1/4", "2/3"], answer: 1, explanation: "One half is written as 1/2." },
-            { q: "What is 1/4 of 20?", options: ["4", "5", "10", "15"], answer: 1, explanation: "20 ÷ 4 = 5." },
-            { q: "Which fraction is larger?", options: ["1/2", "1/4", "They are equal", "Neither"], answer: 0, explanation: "One half is larger than one fourth." },
-            { q: "What is 1/2 + 1/2?", options: ["1/2", "1", "2", "1/4"], answer: 1, explanation: "Two halves make one whole." },
-            { q: "What is 3/4 of 12?", options: ["6", "8", "9", "10"], answer: 2, explanation: "12 ÷ 4 = 3, and 3 × 3 = 9." },
-            { q: "Which fraction equals 1/2?", options: ["2/4", "1/3", "3/5", "2/3"], answer: 0, explanation: "2/4 simplifies to 1/2." },
-            { q: "What is 2/5 + 1/5?", options: ["1/5", "2/5", "3/5", "3/10"], answer: 2, explanation: "With the same denominator, add the numerators: 2 + 1 = 3." }
+            { q: "If a pizza is cut into 2 equal pieces, what is one piece called?", options: ["One half", "One third", "One fourth", "One whole"], answer: 0, explanation: "One of 2 equal pieces is one half." },
+            { q: "Which fraction means one fourth?", options: ["1/2", "1/3", "1/4", "2/4"], answer: 2, explanation: "1/4 means one out of four equal parts." },
+            { q: "Which is bigger?", options: ["1/2", "1/4", "They are equal", "None"], answer: 0, explanation: "One half is bigger than one fourth." },
+            { q: "How many halves make one whole?", options: ["1", "2", "3", "4"], answer: 1, explanation: "Two halves make one whole." },
+            { q: "A cake has 4 equal pieces. You eat 1. What fraction did you eat?", options: ["1/2", "1/3", "1/4", "4/4"], answer: 2, explanation: "You ate 1 out of 4 pieces, or 1/4." },
+            { q: "Which fraction means one out of three equal parts?", options: ["1/2", "1/3", "1/4", "2/3"], answer: 1, explanation: "1/3 means one out of three equal parts." },
+            { q: "What fraction is the same as 2/4?", options: ["1/2", "1/3", "1/4", "3/4"], answer: 0, explanation: "2/4 is the same as 1/2." }
         ]
     },
     {
@@ -92,13 +92,13 @@ const topics = [
         icon: "🔢",
         description: "Practice working with decimal numbers.",
         questions: [
-            { q: "What is 0.5 written as a fraction?", options: ["1/2", "1/4", "1/5", "3/4"], answer: 0, explanation: "0.5 is equal to 1/2." },
-            { q: "What is 0.2 + 0.3?", options: ["0.4", "0.5", "0.6", "0.7"], answer: 1, explanation: "0.2 + 0.3 = 0.5." },
-            { q: "What is 1.5 + 2.5?", options: ["3", "3.5", "4", "4.5"], answer: 2, explanation: "1.5 + 2.5 = 4." },
-            { q: "What is 3.8 - 1.2?", options: ["2.4", "2.5", "2.6", "2.8"], answer: 2, explanation: "3.8 - 1.2 = 2.6." },
-            { q: "Which number is greater?", options: ["0.7", "0.5", "They are equal", "0.3"], answer: 0, explanation: "Seven tenths is greater than five tenths." },
-            { q: "What is 2.5 × 2?", options: ["4", "4.5", "5", "5.5"], answer: 2, explanation: "2.5 doubled equals 5." },
-            { q: "What is 4.8 ÷ 2?", options: ["2.2", "2.4", "2.6", "2.8"], answer: 1, explanation: "4.8 divided by 2 equals 2.4." }
+            { q: "Which number is one half?", options: ["0.2", "0.5", "0.8", "1.0"], answer: 1, explanation: "0.5 is another way to write one half." },
+            { q: "What is 0.2 + 0.3?", options: ["0.3", "0.4", "0.5", "0.6"], answer: 2, explanation: "0.2 + 0.3 = 0.5." },
+            { q: "Which number is bigger?", options: ["0.7", "0.3", "0.2", "0.1"], answer: 0, explanation: "0.7 is bigger than all the other numbers." },
+            { q: "What is 0.5 + 0.5?", options: ["0.5", "0.8", "1.0", "1.5"], answer: 2, explanation: "0.5 + 0.5 = 1.0." },
+            { q: "Which number means three tenths?", options: ["0.1", "0.2", "0.3", "0.4"], answer: 2, explanation: "0.3 means three tenths." },
+            { q: "What is 1.0 - 0.5?", options: ["0.2", "0.3", "0.5", "1.5"], answer: 2, explanation: "1.0 - 0.5 = 0.5." },
+            { q: "Which number is the smallest?", options: ["0.9", "0.6", "0.2", "0.8"], answer: 2, explanation: "0.2 is the smallest number." }
         ]
     },
     {
@@ -108,12 +108,12 @@ const topics = [
         description: "Explore shapes, area, and perimeter.",
         questions: [
             { q: "How many sides does a triangle have?", options: ["2", "3", "4", "5"], answer: 1, explanation: "A triangle has 3 sides." },
-            { q: "How many sides does a hexagon have?", options: ["5", "6", "7", "8"], answer: 1, explanation: "A hexagon has 6 sides." },
-            { q: "What is the perimeter of a square with sides of 4 cm?", options: ["8 cm", "12 cm", "16 cm", "20 cm"], answer: 2, explanation: "4 + 4 + 4 + 4 = 16 cm." },
-            { q: "What is the area of a rectangle that is 5 cm long and 3 cm wide?", options: ["8 cm²", "15 cm²", "16 cm²", "20 cm²"], answer: 1, explanation: "Area = length × width, so 5 × 3 = 15 cm²." },
-            { q: "How many degrees are in a right angle?", options: ["45°", "60°", "90°", "180°"], answer: 2, explanation: "A right angle measures 90 degrees." },
-            { q: "Which shape has no corners?", options: ["Square", "Triangle", "Circle", "Rectangle"], answer: 2, explanation: "A circle has no corners or vertices." },
-            { q: "How many faces does a cube have?", options: ["4", "5", "6", "8"], answer: 2, explanation: "A cube has 6 square faces." }
+            { q: "How many sides does a square have?", options: ["3", "4", "5", "6"], answer: 1, explanation: "A square has 4 equal sides." },
+            { q: "Which shape is round?", options: ["Square", "Triangle", "Circle", "Rectangle"], answer: 2, explanation: "A circle is round and has no corners." },
+            { q: "How many sides does a rectangle have?", options: ["2", "3", "4", "5"], answer: 2, explanation: "A rectangle has 4 sides." },
+            { q: "Which shape has 3 corners?", options: ["Circle", "Triangle", "Square", "Rectangle"], answer: 1, explanation: "A triangle has 3 corners." },
+            { q: "How many corners does a square have?", options: ["2", "3", "4", "5"], answer: 2, explanation: "A square has 4 corners." },
+            { q: "Which shape looks like a ball?", options: ["Cube", "Sphere", "Square", "Triangle"], answer: 1, explanation: "A sphere is shaped like a ball." }
         ]
     },
     {
@@ -122,13 +122,13 @@ const topics = [
         icon: "📖",
         description: "Use math to solve everyday problems.",
         questions: [
-            { q: "Sam has 5 apples and buys 4 more. How many apples does Sam have?", options: ["8", "9", "10", "11"], answer: 1, explanation: "5 + 4 = 9 apples." },
-            { q: "There are 20 students split into 4 equal groups. How many are in each group?", options: ["4", "5", "6", "8"], answer: 1, explanation: "20 ÷ 4 = 5 students per group." },
-            { q: "A book costs $8. How much do 3 books cost?", options: ["$16", "$20", "$24", "$32"], answer: 2, explanation: "$8 × 3 = $24." },
-            { q: "Mia has 30 stickers and gives away 12. How many remain?", options: ["16", "18", "20", "22"], answer: 1, explanation: "30 - 12 = 18 stickers." },
-            { q: "A box holds 6 pencils. How many pencils are in 5 boxes?", options: ["11", "25", "30", "35"], answer: 2, explanation: "6 × 5 = 30 pencils." },
-            { q: "A movie starts at 2:00 and lasts 2 hours. When does it end?", options: ["3:00", "4:00", "5:00", "6:00"], answer: 1, explanation: "Two hours after 2:00 is 4:00." },
-            { q: "There are 48 cookies shared equally among 8 children. How many does each child get?", options: ["5", "6", "7", "8"], answer: 1, explanation: "48 ÷ 8 = 6 cookies each." }
+            { q: "Tom has 3 apples. He gets 2 more. How many apples does he have?", options: ["4", "5", "6", "7"], answer: 1, explanation: "3 + 2 = 5 apples." },
+            { q: "Sara has 8 cookies. She eats 3. How many are left?", options: ["4", "5", "6", "7"], answer: 1, explanation: "8 - 3 = 5 cookies." },
+            { q: "There are 3 bags with 2 toys in each. How many toys are there?", options: ["4", "5", "6", "8"], answer: 2, explanation: "3 × 2 = 6 toys." },
+            { q: "You have 10 stickers and share them equally with 2 friends. How many does each person get?", options: ["3", "4", "5", "6"], answer: 2, explanation: "10 ÷ 2 = 5 stickers each." },
+            { q: "A bird has 2 legs. How many legs do 3 birds have?", options: ["4", "5", "6", "8"], answer: 2, explanation: "3 × 2 = 6 legs." },
+            { q: "Lily has 5 dollars. Her mom gives her 5 more. How much does she have?", options: ["5 dollars", "10 dollars", "15 dollars", "20 dollars"], answer: 1, explanation: "5 + 5 = 10 dollars." },
+            { q: "There are 12 crayons. Four children share them equally. How many crayons does each child get?", options: ["2", "3", "4", "5"], answer: 1, explanation: "12 ÷ 4 = 3 crayons each." }
         ]
     },
     {
@@ -137,13 +137,13 @@ const topics = [
         icon: "🏠",
         description: "Learn ones, tens, hundreds, and thousands.",
         questions: [
-            { q: "What is the value of the 5 in 352?", options: ["5", "50", "500", "5,000"], answer: 1, explanation: "The 5 is in the tens place, so its value is 50." },
-            { q: "How many tens are in 80?", options: ["4", "6", "8", "10"], answer: 2, explanation: "80 contains 8 groups of ten." },
-            { q: "What number is 300 + 40 + 6?", options: ["346", "364", "436", "634"], answer: 0, explanation: "300 + 40 + 6 = 346." },
-            { q: "What is the value of the 7 in 7,215?", options: ["7", "70", "700", "7,000"], answer: 3, explanation: "The 7 is in the thousands place." },
-            { q: "Which number is the greatest?", options: ["452", "425", "542", "524"], answer: 2, explanation: "542 is the greatest number." },
-            { q: "Round 67 to the nearest ten.", options: ["60", "65", "70", "80"], answer: 2, explanation: "67 rounds up to 70." },
-            { q: "What is the expanded form of 1,234?", options: ["1,000 + 200 + 30 + 4", "100 + 20 + 3 + 4", "1,200 + 34", "1,000 + 2340"], answer: 0, explanation: "1,234 = 1,000 + 200 + 30 + 4." }
+            { q: "What is the value of the 2 in 25?", options: ["2", "5", "20", "25"], answer: 2, explanation: "The 2 is in the tens place, so its value is 20." },
+            { q: "How many ones are in 5?", options: ["1", "2", "5", "10"], answer: 2, explanation: "The number 5 has 5 ones." },
+            { q: "What number is 10 + 5?", options: ["12", "15", "20", "25"], answer: 1, explanation: "10 + 5 = 15." },
+            { q: "What is the value of the 3 in 34?", options: ["3", "4", "30", "34"], answer: 2, explanation: "The 3 is in the tens place, so its value is 30." },
+            { q: "Which number is bigger?", options: ["25", "52", "15", "35"], answer: 1, explanation: "52 is the biggest number." },
+            { q: "How many tens are in 40?", options: ["2", "3", "4", "5"], answer: 2, explanation: "40 has 4 groups of ten." },
+            { q: "What number is 100 + 20 + 3?", options: ["123", "132", "213", "321"], answer: 0, explanation: "100 + 20 + 3 = 123." }
         ]
     },
     {
@@ -152,13 +152,13 @@ const topics = [
         icon: "🧠",
         description: "Practice different math skills together.",
         questions: [
-            { q: "What is 6 × 7?", options: ["36", "40", "42", "48"], answer: 2, explanation: "6 × 7 = 42." },
-            { q: "What is 45 ÷ 5?", options: ["7", "8", "9", "10"], answer: 2, explanation: "45 ÷ 5 = 9." },
-            { q: "What is 14 + 28?", options: ["32", "40", "42", "44"], answer: 2, explanation: "14 + 28 = 42." },
-            { q: "What is 3/4 of 8?", options: ["4", "5", "6", "7"], answer: 2, explanation: "8 ÷ 4 = 2, and 2 × 3 = 6." },
-            { q: "How many sides does an octagon have?", options: ["6", "7", "8", "9"], answer: 2, explanation: "An octagon has 8 sides." },
-            { q: "What is 2.5 + 1.5?", options: ["3", "3.5", "4", "4.5"], answer: 2, explanation: "2.5 + 1.5 = 4." },
-            { q: "What is 100 - 65?", options: ["25", "30", "35", "45"], answer: 2, explanation: "100 - 65 = 35." }
+            { q: "What is 4 + 5?", options: ["7", "8", "9", "10"], answer: 2, explanation: "4 + 5 = 9." },
+            { q: "What is 10 - 3?", options: ["5", "6", "7", "8"], answer: 2, explanation: "10 - 3 = 7." },
+            { q: "What is 2 x 4?", options: ["6", "8", "10", "12"], answer: 1, explanation: "2 × 4 = 8." },
+            { q: "What is 12 ÷ 3?", options: ["2", "3", "4", "5"], answer: 2, explanation: "12 ÷ 3 = 4." },
+            { q: "Which fraction means one half?", options: ["1/2", "1/3", "1/4", "2/3"], answer: 0, explanation: "1/2 means one out of two equal parts." },
+            { q: "How many sides does a square have?", options: ["3", "4", "5", "6"], answer: 1, explanation: "A square has 4 sides." },
+            { q: "What is 20 + 10?", options: ["20", "25", "30", "40"], answer: 2, explanation: "20 + 10 = 30." }
         ]
     }
 ];
@@ -193,6 +193,7 @@ const elements = {
     chooseAnother: document.getElementById("choose-another"),
     recommendations: document.getElementById("recommendations"),
     answerReview: document.getElementById("answer-review"),
+    tutorialRecommendations: document.getElementById("tutorial-recommendations"),
     saveStatus: document.getElementById("save-status"),
 
     toast: document.getElementById("toast")
@@ -555,6 +556,7 @@ function createRecommendations(percentage) {
     currentQuestions.forEach((question, index) => {
         if (currentAnswers[index] !== question.answer) {
             const topicName = question.topicName || currentQuizTitle;
+            console.log("Miised topic name:", topicName);
 
             if (!missedTopics.includes(topicName)) {
                 missedTopics.push(topicName);
@@ -566,7 +568,78 @@ function createRecommendations(percentage) {
         message += `<br><br><strong>Topics to review:</strong> ${missedTopics.join(", ")}`;
     }
 
+    // Display tutorials for missed topics
+  /*  console.log("Tutorial element:", elements.tutorialRecommendations);
+    if (elements.tutorialRecommendations) {
+        elements.tutorialRecommendations.innerHTML =
+            createTutorialRecommendations(missedTopics);
+    } */
+
+    if (elements.tutorialRecommendations) {
+    const tutorialHTML = createTutorialRecommendations(missedTopics);
+
+    console.log("Missed topics:", missedTopics);
+    console.log("Generated tutorial HTML:", tutorialHTML);
+
+    elements.tutorialRecommendations.innerHTML = tutorialHTML;
+    console.log("Displayed tutorial HTML:", elements.tutorialRecommendations.innerHTML);
+    }
+
     return `<p>${message}</p>`;
+}
+
+function createTutorialRecommendations(missedTopics) {
+    if (missedTopics.length === 0) {
+        return "";
+    }
+
+    const tutorials = {
+        "addition": "Addition math tutorial",
+        "subtraction": "Subtraction math tutorial",
+        "multiplication": "Multiplication math tutorial",
+        "division": "Division math tutorial",
+        "fractions": "Fractions math tutorial",
+        "decimals": "Decimals math tutorial",
+        "geometry": "Geometry math tutorial",
+        "word problems": "Math word problems tutorial",
+        "place value": "Place value math tutorial",
+        "mixed math": "Mixed math practice tutorial"
+    };
+
+    let html = `
+        <div class="tutorial-heading">
+            <h3>Video Tutorials</h3>
+            <p>Watch these tutorials to practice the topics you missed!</p>
+        </div>
+
+        <div class="tutorial-grid">
+    `;
+
+    missedTopics.forEach(topic => {
+        const topicKey = topic.toLowerCase().replace(/\bquiz\b/g, "").trim();
+        const tutorial = tutorials[topicKey];
+
+        if (tutorial) {
+            const searchUrl = 
+                "https://www.youtube.com/results?search_query=" +
+                encodeURIComponent("Khan Academy " + tutorial);
+
+            html += `
+                <div class="tutorial-card">
+                    <h4>${topic}</h4>
+                    <p>Review this topic with a video lesson.</p>
+                    <a href="${searchUrl}" target="_blank" rel="noopener noreferrer"
+                       class="button button-primary">
+                        Watch Tutorial ▶
+                    </a>
+                </div>
+            `;
+        }
+    });
+
+    html += `</div>`;
+
+    return html;
 }
 
 /* 12. ANSWER REVIEW */
