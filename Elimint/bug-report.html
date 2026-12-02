@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Elimint | Report a Bug</title>
+
+    <link rel="stylesheet" href="css/MathQuizTrial.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="MathQuizTrial.html">Home</a>
+            <a href="quizzes.html">Quizzes</a>
+            <a href="master-quiz.html">Master Quiz</a>
+            <a href="aboutMe.html">About Us</a>
+        </nav>
+    </header>
+
+    <main class="section-wrap">
+        <div class="results-card">
+            <h1>Report a Bug</h1>
+
+            <p>
+                Found something that isn't working correctly?
+                Let us know so we can improve Elimint!
+            </p>
+
+            <form id="bug-report-form">
+
+                <label for="bug-title">What is the problem?</label>
+                <input
+                    type="text"
+                    id="bug-title"
+                    placeholder="Enter a short title"
+                    required
+                >
+
+                <label for="bug-description">Describe the problem</label>
+                <textarea
+                    id="bug-description"
+                    placeholder="Tell us what happened..."
+                    rows="6"
+                    required
+                ></textarea>
+
+                <label for="bug-page">Which page did this happen on?</label>
+                <select id="bug-page" required>
+                    <option value="">Select a page</option>
+                    <option value="Home">Home</option>
+                    <option value="Individual Quizzes">Individual Quizzes</option>
+                    <option value="Master Quiz">Master Quiz</option>
+                    <option value="Results">Results</option>
+                    <option value="About Us">About Us</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <button type="submit" class="button button-primary">
+                    Submit Bug Report
+                </button>
+
+            </form>
+
+            <p id="bug-report-message"></p>
+        </div>
+    </main>
+
+    <footer class="footer-contact">
+        <p>
+            Contact:
+            <a href="mailto:aw215@usca.edu">aw215@usca.edu</a>
+            |
+            <a href="mailto:jld29@usca.edu">jld29@usca.edu</a>
+        </p>
+
+        <p>&copy; 2026 Elimint. All rights reserved.</p>
+    </footer>
+
+    <script type="module" src="js/MathQuizTrialFirebase.js"></script>
+    <script type="module" src="js/bug-report.js"></script>
+
+</body>
+</html>

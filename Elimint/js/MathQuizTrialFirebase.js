@@ -151,8 +151,42 @@ export async function saveQuizScore(quizData) {
     return documentReference.id;
 }
 
+/* 8. SAVE BUG REPORT */
 
-/* 8. FIREBASE STATUS */
+export async function saveBugReport(reportData) {
+    if (!auth || !db) {
+        throw new Error("Firebase is not configured.");
+    }
+
+    const user = auth.currentUser;
+
+    if (!user) {
+        throw new Error(
+            "Please sign in with Google before submitting a bug report."
+        );
+    }
+
+    const bugReport = {
+        userId: user.uid,
+        userName: user.displayName || "Student",
+        userEmail: user.email || "",
+        title: reportData.title,
+        description: reportData.description,
+        page: reportData.page,
+        status: "New",
+        submittedAt: serverTimestamp()
+    };
+
+    const documentReference = await addDoc(
+        collection(db, "bugReports"),
+        bugReport
+    );
+
+    return documentReference.id;
+}
+
+
+/* 9. FIREBASE STATUS */
 
 export function isFirebaseConfigured() {
     return isConfigured;

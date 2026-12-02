@@ -365,6 +365,8 @@ function renderQuestion() {
     if (!question || !elements.questionContainer) return;
 
     const selectedAnswer = currentAnswers[currentIndex];
+    const hasAnswered = selectedAnswer !== null && selectedAnswer !== undefined;
+    const isCorrect = hasAnswered && selectedAnswer === question.answer;
     const totalQuestions = currentQuestions.length;
     const progress = ((currentIndex + 1) / totalQuestions) * 100;
 
@@ -397,7 +399,13 @@ function renderQuestion() {
             `).join("")}
         </div>
 
-        <div id="question-feedback" class="quiz-feedback hidden"></div>
+        <div id="question-feedback" class="quiz-feedback ${hasAnswered ? (isCorrect ? "correct-feedback" : "incorrect-feedback") : "hidden"}">
+            ${hasAnswered
+                ? (isCorrect
+                    ? "Correct! Great job!"
+                    : "Not quite! The correct answer is " + question.options[question.answer] + ".")
+                : ""}
+        </div>
     `;
 
     document.querySelectorAll(".answer-option").forEach(button => {
@@ -421,12 +429,45 @@ function selectAnswer(answerIndex) {
 
     currentAnswers[currentIndex] = answerIndex;
 
+    const question = currentQuestions[currentIndex];
+
     document.querySelectorAll(".answer-option").forEach(button => {
-        button.classList.toggle(
-            "selected",
-            Number(button.dataset.answer) === answerIndex
-        );
+        const buttonAnswer = Number(button.dataset.answer);
+
+        button.classList.remove("selected", "correct", "incorrect");
+
+        if (buttonAnswer === question.answer) {
+            button.classList.add("correct");
+        }
+
+        if (buttonAnswer === answerIndex) {
+            button.classList.add("selected");
+
+            if (answerIndex !== question.answer) {
+                button.classList.add("incorrect");
+            }
+        }
     });
+
+    const feedback = document.getElementById("question-feedback");
+
+    if (feedback) {
+        feedback.textContent =
+            answerIndex === question.answer
+                ? "Correct! Great job!"
+                : "Not quite! The correct answer is " +
+                  question.options[question.answer] + ".";
+
+        feedback.classList.remove("hidden");
+        feedback.classList.toggle(
+            "correct-feedback",
+            answerIndex === question.answer
+        );
+        feedback.classList.toggle(
+            "incorrect-feedback",
+            answerIndex !== question.answer
+        );
+    }
 }
 
 /* 8. QUESTION NAVIGATION */
@@ -544,49 +585,59 @@ function createRecommendations(percentage) {
     let message = "";
 
     if (percentage === 100) {
-        message = "Perfect score! You answered every question correctly. Try another quiz to keep building your skills.";
+        message = "Perfect score! You answered every question correctly. Keep up the great work!";
     } else if (percentage >= 70) {
-        message = "Good work! You understand many of these concepts. Review the questions you missed and keep practicing.";
+        message = "Good work! Review the topics you missed to keep improving.";
     } else {
-        message = "Keep going! Practice makes progress. Review the explanations below and try this quiz again.";
+        message = "Keep practicing! These quizzes can help you get better at the topics you missed.";
     }
 
     let missedTopics = [];
 
     currentQuestions.forEach((question, index) => {
         if (currentAnswers[index] !== question.answer) {
+            const topicId = question.topicId || currentQuizId;
             const topicName = question.topicName || currentQuizTitle;
-            console.log("Miised topic name:", topicName);
 
-            if (!missedTopics.includes(topicName)) {
-                missedTopics.push(topicName);
+            if (!missedTopics.some(topic => topic.id === topicId)) {
+                missedTopics.push({
+                    id: topicId,
+                    name: topicName
+                });
             }
         }
     });
 
-    if (missedTopics.length > 0) {
-        message += `<br><br><strong>Topics to review:</strong> ${missedTopics.join(", ")}`;
+    let recommendationHTML = `<p>${message}</p>`;
+
+    // Add links to the missed topic quizzes for the Master Quiz
+    if (missedTopics.length > 0 && currentQuizId === "master") {
+        recommendationHTML += `
+            <div class="practice-recommendations">
+                <h3>Quizzes to Practice</h3>
+                <p>Try these quizzes to improve your skills:</p>
+                <div class="practice-buttons">
+                    ${missedTopics.map(topic => `
+                        <a href="quizzes.html?topic=${encodeURIComponent(topic.id)}"
+                           class="button button-primary">
+                            Practice ${topic.name}
+                        </a>
+                    `).join("")}
+                </div>
+            </div>
+        `;
     }
 
-    // Display tutorials for missed topics
-  /*  console.log("Tutorial element:", elements.tutorialRecommendations);
+    // Keep the video tutorials for missed topics
     if (elements.tutorialRecommendations) {
+        const missedTopicNames = missedTopics.map(topic => topic.name);
         elements.tutorialRecommendations.innerHTML =
-            createTutorialRecommendations(missedTopics);
-    } */
-
-    if (elements.tutorialRecommendations) {
-    const tutorialHTML = createTutorialRecommendations(missedTopics);
-
-    console.log("Missed topics:", missedTopics);
-    console.log("Generated tutorial HTML:", tutorialHTML);
-
-    elements.tutorialRecommendations.innerHTML = tutorialHTML;
-    console.log("Displayed tutorial HTML:", elements.tutorialRecommendations.innerHTML);
+            createTutorialRecommendations(missedTopicNames);
     }
 
-    return `<p>${message}</p>`;
+    return recommendationHTML;
 }
+
 
 function createTutorialRecommendations(missedTopics) {
     if (missedTopics.length === 0) {
@@ -823,18 +874,26 @@ elements.signOut?.addEventListener("click", handleSignOut);
 /* 17. INITIALIZE WEBSITE */
 
 function initializeElimint() {
-    // Update Google sign-in status on every page
     updateUserStatus();
 
     // Individual quiz pages
     if (elements.topicGrid) {
         createTopicCards();
         showSection("topics");
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const selectedTopic = urlParams.get("topic");
+
+        if (selectedTopic) {
+            startTopicQuiz(selectedTopic);
+        }
     }
+
     // Master quiz page
     if (elements.startMaster) {
         elements.quizArea?.classList.add("hidden");
         elements.resultsArea?.classList.add("hidden");
     }
 }
+
 initializeElimint();
