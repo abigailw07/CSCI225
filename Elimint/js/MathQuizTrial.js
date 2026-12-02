@@ -5,7 +5,9 @@ import {
     getCurrentUser,
     signInWithGoogle,
     signOutUser,
-    saveQuizScore
+    saveQuizScore,
+    getUsername,
+    saveUsername
 } from "./MathQuizTrialFirebase.js";
 
 /* 1. QUIZ QUESTIONS */
@@ -169,6 +171,10 @@ const elements = {
     userStatus: document.getElementById("user-status"),
     signIn: document.getElementById("google-signin"),
     signOut: document.getElementById("google-signout"),
+
+    usernameArea: document.getElementById("username-area"),
+    customUsername: document.getElementById("custom-username"),
+    saveUsername: document.getElementById("save-username"),
 
     startMaster: document.getElementById("start-master"),
     masterIntro: document.getElementById("master-quiz-intro"),
@@ -812,28 +818,63 @@ async function updateUserStatus() {
         currentUser = await getCurrentUser();
 
         if (currentUser) {
-            if(elements.userStatus){
-                elements.userStatus.textContent = `Signed in: ${currentUser.displayName || currentUser.email}`;
+            const username = await getUsername(currentUser.uid);
+            if (username) {
+                elements.userStatus.textContent =
+                    `Signed in as: ${username}`;
+
+                elements.usernameArea?.classList.add("hidden");
+            } else {
+                elements.userStatus.textContent =
+                    "Choose your Elimint username!";
+
+                elements.usernameArea?.classList.remove("hidden");
             }
-            
+
             elements.signIn?.classList.add("hidden");
             elements.signOut?.classList.remove("hidden");
+
         } else {
-            if(elements.userStatus){
+            if (elements.userStatus) {
                 elements.userStatus.textContent = "Playing as Guest";
             }
 
+            elements.usernameArea?.classList.add("hidden");
             elements.signIn?.classList.remove("hidden");
             elements.signOut?.classList.add("hidden");
         }
+
     } catch (error) {
         console.error("Could not check user status:", error);
-
         currentUser = null;
 
         if (elements.userStatus) {
             elements.userStatus.textContent = "Playing as Guest";
         }
+    }
+}
+
+async function handleSaveUsername() {
+    const username = elements.customUsername.value.trim();
+    const message = document.getElementById("username-message");
+
+    if (!username) {
+        message.textContent = "Please enter a username.";
+        return;
+    }
+
+    try {
+        await saveUsername(username);
+
+        message.textContent = "Username saved successfully!";
+
+        await updateUserStatus();
+
+        showToast("Your Elimint username has been saved!");
+
+    } catch (error) {
+        console.error("Username error:", error);
+        message.textContent = error.message;
     }
 }
 
@@ -868,8 +909,8 @@ elements.chooseAnother?.addEventListener(
 );
 
 elements.signIn?.addEventListener("click", handleSignIn);
-
 elements.signOut?.addEventListener("click", handleSignOut);
+elements.saveUsername?.addEventListener("click", handleSaveUsername);
 
 /* 17. INITIALIZE WEBSITE */
 

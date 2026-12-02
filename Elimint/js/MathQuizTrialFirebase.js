@@ -17,7 +17,11 @@ import {
     getFirestore,
     collection,
     addDoc,
-    serverTimestamp
+    serverTimestamp,
+    doc,
+    getDoc,
+    setDoc,
+    runTransaction
 } from
     "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
@@ -118,9 +122,7 @@ export async function signOutUser() {
 
 export async function saveQuizScore(quizData) {
     if (!auth || !db) {
-        throw new Error(
-            "Firebase is not configured."
-        );
+        throw new Error("Firebase is not configured.");
     }
 
     const user = auth.currentUser;
@@ -131,9 +133,12 @@ export async function saveQuizScore(quizData) {
         );
     }
 
+    // Retrieve the user's custom Elimint username.
+    const username = await getUsername(user.uid);
+
     const scoreRecord = {
         userId: user.uid,
-        userName: user.displayName || "Student",
+        userName: username || user.displayName || "Student",
         userEmail: user.email || "",
         quizId: quizData.quizId,
         quizTitle: quizData.quizTitle,
@@ -185,8 +190,76 @@ export async function saveBugReport(reportData) {
     return documentReference.id;
 }
 
+/* 9. CUSTOM USERNAMES */
 
-/* 9. FIREBASE STATUS */
+// Get a user's saved username
+export async function getUsername(userId) {
+    if (!db) {
+        throw new Error("Firebase is not configured.");
+    }
+
+    const userReference = doc(db, "users", userId);
+    const userSnapshot = await getDoc(userReference);
+
+    if (userSnapshot.exists()) {
+        return userSnapshot.data().username;
+    }
+
+    return null;
+}
+
+
+// Save a new username
+export async function saveUsername(username) {
+    if (!auth || !db || !auth.currentUser) {
+        throw new Error("You must be signed in.");
+    }
+
+    const cleanedUsername = username.trim();
+    const normalizedUsername = cleanedUsername.toLowerCase();
+
+    if (!/^[a-zA-Z0-9_]{3,20}$/.test(cleanedUsername)) {
+        throw new Error(
+            "Username must be 3–20 characters using letters, numbers, or underscores."
+        );
+    }
+
+    const user = auth.currentUser;
+
+    const userReference = doc(db, "users", user.uid);
+    const usernameReference = doc(
+        db,
+        "usernames",
+        normalizedUsername
+    );
+
+    await runTransaction(db, async (transaction) => {
+        const existingUsername = await transaction.get(usernameReference);
+
+        if (existingUsername.exists()) {
+            throw new Error("That username is already taken.");
+        }
+
+        const existingUser = await transaction.get(userReference);
+
+        if (existingUser.exists()) {
+            throw new Error("You already have a username.");
+        }
+
+        transaction.set(userReference, {
+            username: cleanedUsername,
+            createdAt: serverTimestamp()
+        });
+
+        transaction.set(usernameReference, {
+            userId: user.uid
+        });
+    });
+
+    return cleanedUsername;
+}
+
+/* 10. FIREBASE STATUS */
 
 export function isFirebaseConfigured() {
     return isConfigured;

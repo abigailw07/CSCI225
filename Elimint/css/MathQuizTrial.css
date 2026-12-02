@@ -78,7 +78,9 @@ a {
 .main-nav {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 25px;
+    width: 100%;
 }
 
 .main-nav a {
@@ -954,4 +956,93 @@ a {
 
 .footer-contact a:hover {
     opacity: 0.7;
+}
+
+
+/* BUG REPORT PAGE */
+
+#bug-report-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 650px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+#bug-report-form label {
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+#bug-report-form input,
+#bug-report-form textarea,
+#bug-report-form select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 14px;
+    background: #ffffff;
+    color: #333333;
+    box-sizing: border-box;
+}
+
+#bug-report-form textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+#bug-report-form input:focus,
+#bug-report-form textarea:focus,
+#bug-report-form select:focus {
+    outline: none;
+    border-color: #6c63ff;
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.12);
+}
+
+#bug-report-form button {
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+#bug-report-message {
+    text-align: center;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+/* CUSTOM USERNAME FORM */
+
+#username-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+    width: 100%;
+}
+
+#username-area.hidden {
+    display: none;
+}
+
+#username-area label {
+    font-weight: 600;
+}
+
+#custom-username {
+    width: 100%;
+    max-width: 300px;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-family: "Poppins", Arial, sans-serif;
+}
+
+#username-message {
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
 }

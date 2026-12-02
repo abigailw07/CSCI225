@@ -42,7 +42,6 @@
 
         <!-- Google Account Buttons -->
         <div class="account-area">
-
             <span id="user-status">Guest mode</span>
 
             <button id="google-signin" class="button button-outline">
@@ -53,10 +52,25 @@
                 Sign out
             </button>
 
+            <!-- Custom Username Form -->
+            <div id="username-area" class="hidden">
+                <label for="custom-username">Choose your Elimint username:</label>
+
+                <input
+                    type="text"
+                    id="custom-username"
+                    placeholder="Enter a username"
+                    minlength="3"
+                    maxlength="20"
+                >
+                <button id="save-username" class="button button-primary">
+                    Save Username
+                </button>
+
+                <p id="username-message"></p>
+            </div>
         </div>
-
     </header>
-
 
     <main>
         <!-- HOMEPAGE -->
@@ -78,7 +92,6 @@
                 </p>
 
                 <div class="hero-actions">
-
                     <a href="quizzes.html" class="button button-primary">
                         Start Exploring ➜
                     </a>
@@ -86,12 +99,10 @@
                     <a href="aboutMe.html" class="button button-light">
                         Meet Elimint
                     </a>
-
                 </div>
 
                 <!-- Website Statistics -->
                 <div class="hero-stats">
-
                     <div>
                         <strong>10</strong>
                         <span>Math Topics</span>
@@ -150,7 +161,6 @@
                 <span class="art-pencil">✏️</span>
             </div>
         </section>
-
     </main>
 
 
